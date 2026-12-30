@@ -6509,6 +6509,9 @@ int32_t field::toss_coin(uint16_t step, effect * reason_effect, uint8_t reason_p
 int32_t field::toss_dice(uint16_t step, effect * reason_effect, uint8_t reason_player, uint8_t playerid, uint8_t count1, uint8_t count2) {
 	switch(step) {
 	case 0: {
+		if (count1 + count2 > MAX_DICE_COUNT) {
+			return TRUE;
+		}
 		effect_set eset;
 		effect* peffect = nullptr;
 		tevent e;

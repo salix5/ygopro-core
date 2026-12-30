@@ -4215,10 +4215,10 @@ int32_t scriptlib::duel_toss_dice(lua_State * L) {
 		count2 = (int32_t)lua_tointeger(L, 3);
 	if((playerid != 0 && playerid != 1) || count1 <= 0 || count2 < 0)
 		return 0;
-	if(count1 > 5)
-		count1 = 5;
-	if(count2 > 5 - count1)
-		count2 = 5 - count1;
+	if(count1 > MAX_DICE_COUNT)
+		count1 = MAX_DICE_COUNT;
+	if(count2 > MAX_DICE_COUNT - count1)
+		count2 = MAX_DICE_COUNT - count1;
 	pduel->game_field->add_process(PROCESSOR_TOSS_DICE, 0, pduel->game_field->core.reason_effect, 0, (pduel->game_field->core.reason_player << 16) + playerid, count1 + (count2 << 16));
 	return lua_yieldk(L, 0, (lua_KContext)pduel, [](lua_State *L, int32_t status, lua_KContext ctx) {
 		duel* pduel = (duel*)ctx;

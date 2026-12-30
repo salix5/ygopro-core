@@ -19,8 +19,6 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#define MAX_COIN_COUNT	20
-
 //summon action type
 #define SUMMON_IN_IDLE	0
 #define SUMMON_IN_CHAIN	1
@@ -30,6 +28,9 @@ struct card_data;
 class duel;
 class group;
 class effect;
+
+constexpr size_t MAX_COIN_COUNT = 20;
+constexpr size_t MAX_DICE_COUNT = 16;
 
 using effect_vector = std::vector<effect*>;
 
@@ -313,7 +314,7 @@ struct processor {
 	uint32_t last_control_changed_id{ 0 };
 	uint32_t set_group_used_zones{ 0 };
 	uint8_t set_group_seq[7]{};
-	uint8_t dice_result[5]{};
+	uint8_t dice_result[MAX_DICE_COUNT]{};
 	uint8_t coin_result[MAX_COIN_COUNT]{};
 	int32_t coin_count{ 0 };
 	bool is_target_ready{ false };
